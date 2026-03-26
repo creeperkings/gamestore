@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameStore — Каталог</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 32px;
+      font-weight: bold;
+      background-color: #1e1e1e;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1e1e1e;
+      padding: 10px 0;
+      gap: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff5555;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 250px;
+      border: 1px solid #333;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #1e1e1e;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(255,85,85,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-bottom: 1px solid #333;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    .product-page .card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 12px rgba(0, 255, 204, 0.15);
+    }
+
+    .card-content {
+      padding: 10px;
+    }
+
+    .card-content h3 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      color: #ff5555;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 15px;
+      background-color: #ff5555;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s, transform 0.2s;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #ff2222;
+      transform: scale(1.05);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #1e1e1e;
+      margin-top: 20px;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.5);
+      font-size: 14px;
+    }
+
+    /* Мобильная адаптация */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .container {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      .card {
+        width: 90%;
+      }
+
+      .card img {
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>GameStore</header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="sales.html">Скидки</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+
+  <section class="container">
+    <div class="card">
+      <a href="product-msi.html">
+        <img src="https://www.goha.ru/s/A:BE/Xm/WxlSF3UmQd.png" alt="ПК MSI">
+        <div class="card-content">
+          <h3>Игровой ПК MSI</h3>
+          <p class="price">89 990 ₽</p>
+        </div>
+      </a>
+      <button class="btn" onclick="window.location.href='product-msi.html'">Купить</button>
+    </div>
+
+    <div class="card">
+      <a href="product-asus.html">
+        <img src="https://hyperpc.ru/images/product/dynamic/evo-rgb/gallery/lian-li-dynamic-evo-rgb-black-gallery-01.jpg" alt="ПК ASUS">
+        <div class="card-content">
+          <h3>Игровой ПК ASUS ROG</h3>
+          <p class="price">129 990 ₽</p>
+        </div>
+      </a>
+      <button class="btn" onclick="window.location.href='product-asus.html'">Купить</button>
+    </div>
+
+    <div class="card">
+      <a href="product-hp.html">
+        <img src="https://ireland.apollo.olxcdn.com/v1/files/dkw2skf0z8hv-UA/image;s=1280x960" alt="ПК HP">
+        <div class="card-content">
+          <h3>Игровой ПК HP Omen</h3>
+          <p class="price">169 990 ₽</p>
+        </div>
+      </a>
+      <button class="btn" onclick="window.location.href='product-hp.html'">Купить</button>
+    </div>
+
+    <div class="card">
+      <a href="product-acer.html">
+        <img src="https://club.dns-shop.ru/api/v1/image/getOriginal/q93_6ef268b255c118725b434be7054caec8463ef770dceb503878c61b0f735eaa98.jpg/" alt="ПК Acer">
+        <div class="card-content">
+          <h3>Игровой ПК Acer Predator</h3>
+          <p class="price">249 990 ₽</p>
+        </div>
+      </a>
+      <button class="btn" onclick="window.location.href='product-acer.html'">Купить</button>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 GameStore. Все права защищены.
+  </footer>
+</body>
+</html>

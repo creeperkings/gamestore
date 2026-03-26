@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровой ПК Acer Predator — GameStore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes bump {0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+    #cartCount.bump {animation:bump 0.3s ease;color:#ff5555;font-weight:bold;}
+    .product-page {max-width:800px;margin:40px auto;text-align:center;background:#1e1e1e;padding:20px;border-radius:12px;box-shadow:0 0 15px rgba(0,255,204,0.2);}
+    .product-page img {max-width:100%;border-radius:10px;margin-bottom:20px;}
+    .product-page h2 {color:#00ffcc;margin-bottom:10px;}
+    .product-page .price {font-size:22px;font-weight:bold;color:#ff5555;margin:15px 0;}
+    #backToTop {position:fixed;bottom:30px;right:30px;background:#00ffcc;color:#000;padding:10px 15px;border-radius:8px;font-size:18px;cursor:pointer;display:none;z-index:9999;transition:background 0.3s,transform 0.2s;}
+    #backToTop:hover {background:#ff5555;color:#fff;transform:scale(1.1);}
+  </style>
+</head>
+<body>
+  <div class="header"><a href="index.html" class="logo">GameStore</a></div>
+  <nav>
+    <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sales.html">Скидки</a><a href="contacts.html">Контакты</a><a href="calculator.html">Калькулятор</a><a href="#" id="cartBtn">🛒 Корзина (<span id="cartCount">0</span>)</a>
+  </nav>
+  <section class="product-page">
+    <img src="https://club.dns-shop.ru/api/v1/image/getOriginal/q93_6ef268b255c118725b434be7054caec8463ef770dceb503878c61b0f735eaa98.jpg/" alt="ПК Acer">
+    <h2>Игровой ПК Acer Predator</h2>
+    <p>Ryzen 9, 64GB RAM, RTX 4090 — монстр производительности для энтузиастов.</p>
+    <p class="price">249 990 ₽</p>
+    <button class="btn">Купить</button>
+  </section>
+  <div id="cartModal"><h3>Твоя корзина</h3><ul id="cartItems"></ul><p><strong>Итого:</strong> <span id="cartTotal">0 ₽</span></p><button id="clearCart">Очистить корзину</button></div>
+  <button id="backToTop">⬆</button>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const cartBtn = document.getElementById("cartBtn");
+  const cartModal = document.getElementById("cartModal");
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+  const clearCart = document.getElementById("clearCart");
+
+  function updateCart() {
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price;
+      let li = document.createElement("li");
+      li.textContent = item.name + " — " + item.price.toLocaleString("ru-RU") + " ₽";
+      cartItems.appendChild(li);
+    });
+
+    cartCount.textContent = cart.length;
+    cartTotal.textContent = total.toLocaleString("ru-RU") + " ₽";
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  cartBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    cartModal.style.display = (cartModal.style.display === "block") ? "none" : "block";
+  });
+
+  clearCart.addEventListener("click", () => {
+    cart = [];
+    updateCart();
+    cartCount.classList.add("bump");
+    setTimeout(() => cartCount.classList.remove("bump"), 300);
+  });
+
+  document.querySelectorAll(".btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const productPage = e.target.closest(".product-page");
+      if (productPage) {
+        const name = productPage.querySelector("h2, h3").textContent;
+        const price = parseInt(productPage.querySelector(".price").textContent.replace(/\D/g, ""));
+        cart.push({ name, price });
+        updateCart();
+
+        cartCount.classList.add("bump");
+        setTimeout(() => cartCount.classList.remove("bump"), 300);
+      }
+    });
+  });
+
+  updateCart();
+</script>
+<script>
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+</script>
+</body>
+</html>
+
+<div class="reviews-under-card">
+  <h4>Отзывы</h4>
+  <ul>
+    <li>
+      <img src="https://cdn.ruwiki.ru/ruwiki/files/thumb/7/7d/Рэпер_Платина.jpg/1200px-Рэпер_Платина.jpg" alt="аватар">
+      <span class="nickname">Платина</span>
+      <p>Комп кайф, тяжёлый свэг</p>
+    </li>
+    <li>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Mizulina_Ekaterina.jpg/330px-Mizulina_Ekaterina.jpg" alt="аватар">
+      <span class="nickname">Екатерина Мизулина</span>
+      <p>Направила запрос в МВД для проведения проверки компьютера.</p>
+    </li>
+  </ul>
+</div>
+  <footer>
+    © 2026 GameStore. Все права защищены.
+  </footer>

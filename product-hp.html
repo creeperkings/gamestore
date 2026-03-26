@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровой ПК HP Omen — GameStore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes bump {0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+    #cartCount.bump {animation:bump 0.3s ease;color:#ff5555;font-weight:bold;}
+    .product-page {max-width:800px;margin:40px auto;text-align:center;background:#1e1e1e;padding:20px;border-radius:12px;box-shadow:0 0 15px rgba(0,255,204,0.2);}
+    .product-page img {max-width:100%;border-radius:10px;margin-bottom:20px;}
+    .product-page h2 {color:#00ffcc;margin-bottom:10px;}
+    .product-page .price {font-size:22px;font-weight:bold;color:#ff5555;margin:15px 0;}
+    #backToTop {position:fixed;bottom:30px;right:30px;background:#00ffcc;color:#000;padding:10px 15px;border-radius:8px;font-size:18px;cursor:pointer;display:none;z-index:9999;transition:background 0.3s,transform 0.2s;}
+    #backToTop:hover {background:#ff5555;color:#fff;transform:scale(1.1);}
+  </style>
+</head>
+<body>
+  <div class="header"><a href="index.html" class="logo">GameStore</a></div>
+  <nav>
+    <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sales.html">Скидки</a><a href="contacts.html">Контакты</a><a href="calculator.html">Калькулятор</a><a href="#" id="cartBtn">🛒 Корзина (<span id="cartCount">0</span>)</a>
+  </nav>
+  <section class="product-page">
+    <img src="https://ireland.apollo.olxcdn.com/v1/files/dkw2skf0z8hv-UA/image;s=1280x960" alt="ПК HP">
+    <h2>Игровой ПК HP Omen</h2>
+    <p>Intel i9, 32GB RAM, RTX 4080 — топовое решение для ультра-настроек.</p>
+    <p class="price">169 990 ₽</p>
+    <button class="btn">Купить</button>
+  </section>
+  <div id="cartModal"><h3>Твоя корзина</h3><ul id="cartItems"></ul><p><strong>Итого:</strong> <span id="cartTotal">0 ₽</span></p><button id="clearCart">Очистить корзину</button></div>
+  <button id="backToTop">⬆</button>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const cartBtn = document.getElementById("cartBtn");
+  const cartModal = document.getElementById("cartModal");
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+  const clearCart = document.getElementById("clearCart");
+
+  function updateCart() {
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price;
+      let li = document.createElement("li");
+      li.textContent = item.name + " — " + item.price.toLocaleString("ru-RU") + " ₽";
+      cartItems.appendChild(li);
+    });
+
+    cartCount.textContent = cart.length;
+    cartTotal.textContent = total.toLocaleString("ru-RU") + " ₽";
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  cartBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    cartModal.style.display = (cartModal.style.display === "block") ? "none" : "block";
+  });
+
+  clearCart.addEventListener("click", () => {
+    cart = [];
+    updateCart();
+    cartCount.classList.add("bump");
+    setTimeout(() => cartCount.classList.remove("bump"), 300);
+  });
+
+  document.querySelectorAll(".btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const productPage = e.target.closest(".product-page");
+      if (productPage) {
+        const name = productPage.querySelector("h2, h3").textContent;
+        const price = parseInt(productPage.querySelector(".price").textContent.replace(/\D/g, ""));
+        cart.push({ name, price });
+        updateCart();
+
+        cartCount.classList.add("bump");
+        setTimeout(() => cartCount.classList.remove("bump"), 300);
+      }
+    });
+  });
+
+  updateCart();
+</script>
+<script>
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+</script>
+</body>
+</html>
+<div class="reviews-under-card">
+  <h4>Отзывы</h4>
+  <ul>
+    <li>
+      <img src="https://cdn.forbes.ru/forbes-static/new/2024/04/30-Andrej-Smelanskij-Toxi-661790edf289f.jpg" alt="аватар">
+      <span class="nickname">TOXI$</span>
+      <p>Ну в целом норм 😅</p>
+    </li>
+    <li>
+      <img src="https://go.zvuk.com/imgs/2024/11/11/09/6651616/8ad050f6a326a98d5d1fa8a8fad57f6d9de8b6e8.jpg" alt="аватар">
+      <span class="nickname">Heronwater</span>
+      <p>Не советую, пк сгорел</p>
+    </li>
+  </ul>
+</div>
+
+  <footer>
+    © 2026 GameStore. Все права защищены.
+  </footer>

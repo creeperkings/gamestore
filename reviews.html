@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameStore — Отзывы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="sales.html">Скидки</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="calculator.html">Калькулятор</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="#" id="cartBtn">🛒 Корзина
+  </nav>
+
+  <section class="reviews">
+    <h2>Отзывы наших клиентов</h2>
+
+    <form id="reviewForm" class="review-form">
+      <input type="text" id="name" placeholder="Ваше имя" required>
+      <textarea id="text" placeholder="Ваш отзыв..." required></textarea>
+      <button type="submit">Оставить отзыв</button>
+    </form>
+
+    <ul id="reviewsList"></ul>
+  </section>
+
+  <footer>
+    © 2026 GameStore. Все права защищены.
+  </footer>
+
+    <div id="cartModal">
+    <h3>Твоя корзина</h3>
+    <ul id="cartItems"></ul>
+    <p><strong>Итого:</strong> <span id="cartTotal">0 ₽</span></p>
+    <button id="clearCart">Очистить корзину</button>
+  </div>
+  <script>
+    const reviewsList = document.getElementById("reviewsList");
+    const reviewForm = document.getElementById("reviewForm");
+
+    reviewForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const text = document.getElementById("text").value.trim();
+
+      if (name && text) {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${name}:</strong> ${text}`;
+
+        li.style.animation = `fadeIn 0.5s ease forwards`;
+
+        reviewsList.appendChild(li);
+
+        document.getElementById("name").value = "";
+        document.getElementById("text").value = "";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      reviewsList.innerHTML = "";
+    });
+  </script>
+</body>
+</html>
